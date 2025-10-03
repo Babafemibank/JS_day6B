@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Visit Counter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 500px;
+      margin: 50px auto;
+      padding: 20px;
+      background-color: #f0f8ff;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #333;
+    }
+    .info {
+      margin: 20px 0;
+      font-size: 18px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      background: #ff6b6b;
+      color: white;
+      border: none;
+      border-radius: 5px;
+    }
+    button:hover {
+      background: #ff4b4b;
+    }
+  </style>
+</head>
+<body>
+  <h2> Welcome </h2>
+  <div class="info" id="visitInfo">Loading...</div>
+  <div class="info" id="firstVisitInfo"></div>
+  <button id="resetBtn">Reset Counter</button>
+
+  <script>
+    const visitInfo = document.getElementById('visitInfo');
+    const firstVisitInfo = document.getElementById('firstVisitInfo');
+
+    
+    let visitCount = localStorage.getItem('visitCount');
+    let firstVisit = localStorage.getItem('firstVisit');
+
+    if (visitCount) {
+      visitCount = parseInt(visitCount) + 1;
+      localStorage.setItem('visitCount', visitCount);
+    } else {
+      visitCount = 1;
+      localStorage.setItem('visitCount', visitCount);
+    }
+
+   
+    if (!firstVisit) {
+      firstVisit = new Date().toLocaleString();
+      localStorage.setItem('firstVisit', firstVisit);
+    }
+
+   
+    visitInfo.textContent = `You have visited this page ${visitCount} time${visitCount > 1 ? 's' : ''}.`;
+    firstVisitInfo.textContent = `Your first visit was on: ${firstVisit}`;
+
+    
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      localStorage.removeItem('visitCount');
+      localStorage.removeItem('firstVisit');
+      visitInfo.textContent = `Counter reset. Reload the page to start again.`;
+      firstVisitInfo.textContent = '';
+    });
+  </script>
+</body>
+</html>
